@@ -1,0 +1,191 @@
+!DOCTYPE html
+html lang=es
+head
+meta charset=UTF-8
+titlePara Julieth 💖title
+
+style
+body{
+    margin0;
+    backgroundblack;
+    colorwhite;
+    font-family'Segoe UI', sans-serif;
+    overflowhidden;
+    opacity0;
+    transitionopacity 4s ease;
+    text-aligncenter;
+}
+
+ Contenedor principal 
+.container{
+    positionrelative;
+    top50%;
+    transformtranslateY(-50%);
+}
+
+h1{
+    font-size3em;
+    letter-spacing3px;
+}
+
+button{
+    padding15px 30px;
+    font-size18px;
+    border-radius30px;
+    bordernone;
+    margin10px;
+    cursorpointer;
+    transition0.3s;
+}
+
+#si{
+    background#ff4d6d;
+    colorwhite;
+}
+
+#no{
+    backgroundgray;
+    colorwhite;
+    positionrelative;
+}
+
+ Estrellas 
+.star{
+    positionfixed;
+    width2px;
+    height2px;
+    backgroundwhite;
+    animationblink 2s infinite alternate;
+}
+
+@keyframes blink{
+    from{opacity0.2;}
+    to{opacity1;}
+}
+
+ Pantalla final 
+.final{
+    positionabsolute;
+    width100%;
+    top35%;
+    font-size2em;
+    opacity0;
+    transitionopacity 3s ease;
+}
+
+.firma{
+    margin-top30px;
+    font-size1.5em;
+    opacity0;
+    transitionopacity 3s ease 2s;
+}
+style
+head
+
+body
+
+audio id=musica loop
+  source src=calum.mp3 type=audiomp3
+audio
+
+div class=container id=main
+    h1 id=nombreh1
+    h2¿Quieres ser mi San Valentín 💘h2
+    pDesde que llegaste, todo tiene más sentido ✨p
+    button id=si onclick=aceptar()Sí 💖button
+    button id=no onmouseover=mover()No 😢button
+div
+
+div class=final id=mensajeFinal
+    Porque si nuestro amor está mal…br
+    entonces no quiero estar bien sin ti ❤️
+    div class=firma id=firmaTe ama, Kennys ✍💖div
+div
+
+script
+const audio = document.getElementById(musica);
+const nombreElemento = document.getElementById(nombre);
+const nombre = Julieth 💫;
+let index = 0;
+
+ Fade-in general 
+window.onload = function(){
+    document.body.style.opacity = 1;
+    escribirNombre();
+    crearEstrellas();
+    fadeInAudio();
+};
+
+ Nombre letra por letra 
+function escribirNombre(){
+    if(index  nombre.length){
+        nombreElemento.innerHTML += nombre.charAt(index);
+        index++;
+        setTimeout(escribirNombre,150);
+    }
+}
+
+ Música gradual 
+function fadeInAudio(){
+    audio.volume = 0;
+    audio.play();
+    let volumen = 0;
+    const intervalo = setInterval(()={
+        if(volumen  1){
+            volumen += 0.02;
+            audio.volume = volumen;
+        }else{
+            clearInterval(intervalo);
+        }
+    },200);
+}
+
+ Botón NO huye 
+function mover(){
+    const boton = document.getElementById(no);
+    boton.style.position=absolute;
+    boton.style.left=Math.random()80+%;
+    boton.style.top=Math.random()80+%;
+
+     agrandar botón sí cada vez
+    const si = document.getElementById(si);
+    si.style.transform=scale(1.1);
+}
+
+ Crear estrellas 
+function crearEstrellas(){
+    for(let i=0;i100;i++){
+        const star=document.createElement(div);
+        star.classList.add(star);
+        star.style.left=Math.random()100+vw;
+        star.style.top=Math.random()100+vh;
+        star.style.animationDuration=(Math.random()2+1)+s;
+        document.body.appendChild(star);
+    }
+}
+
+ Cuando dice SÍ 
+function aceptar(){
+
+     vibración si está en celular
+    if(navigator.vibrate){
+        navigator.vibrate(300);
+    }
+
+     Saltar al minuto intenso (ajusta si quieres)
+    audio.currentTime = 60;
+    audio.play();
+
+    document.getElementById(main).style.display=none;
+
+    const mensaje = document.getElementById(mensajeFinal);
+    mensaje.style.opacity=1;
+
+    setTimeout(()={
+        document.getElementById(firma).style.opacity=1;
+    },2000);
+}
+script
+
+body
+html
